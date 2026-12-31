@@ -24,14 +24,14 @@
 <meta property="og:description" content="1 lakh pairs/month to European quality standards. Sneakers, sliders, clogs & EVA for top global brands since 2022.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zootofashion.com/">
-<meta property="og:image" content="https://zootofashion.com/Herophoto.png">
+<meta property="og:image" content="https://zootofashion.com/hero.jpg">
 <meta property="og:locale" content="en_IN">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"Manufacturer","name":"Zooto Fashion Pvt Ltd","alternateName":"Zooto Fashion",
   "description":"B2B footwear manufacturer producing sneakers, joggers, sliders, clogs and EVA moulds to European quality standards for global fashion and lifestyle brands.",
-  "url":"https://zootofashion.com","logo":"https://zootofashion.com/logo.png","image":"https://zootofashion.com/Herophoto.png",
+  "url":"https://zootofashion.com","logo":"https://zootofashion.com/logo.png","image":"https://zootofashion.com/hero.jpg",
   "telephone":"+918796101580","email":"ea@zootofashion.com","foundingDate":"2022","priceRange":"$$",
   "address":{"@type":"PostalAddress","streetAddress":"Plot No.-300, Sector-6, IMT Manesar","addressLocality":"Gurugram","addressRegion":"Haryana","postalCode":"122052","addressCountry":"IN"},
   "geo":{"@type":"GeoCoordinates","latitude":28.379284,"longitude":76.9217127},
@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.98.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
@@ -399,7 +399,7 @@
 <header id="header">
   <div class="wrap nav">
     <a href="#" class="logo">
-      <img src="logo.png" alt="Zooto Fashion" onerror="this.style.display='none'">
+      <img src="logo.png" width="329" height="168" alt="Zooto Fashion" onerror="this.style.display='none'">
       <span class="txt">Zooto <b>Fashion</b></span>
     </a>
     <nav class="navlinks">
@@ -462,7 +462,7 @@
       <div class="hero-banner reveal">
         <div class="frame2">
           <div class="chip">IMT Manesar</div>
-          <img src="Herophoto.png" alt="Zooto Fashion footwear manufacturing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <picture><source srcset="hero.webp" type="image/webp"><img src="hero.jpg" width="1536" height="1024" fetchpriority="high" alt="Zooto Fashion footwear manufacturing" onerror="this.style.display='none';this.parentElement.nextElementSibling.style.display='flex'"></picture>
           <div class="ph" style="display:none">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
             <span>Your factory / product photo</span>
@@ -862,7 +862,14 @@
 </div>
 
 <script>
-  lucide.createIcons();
+  // Icons: if the CDN fails, try a second CDN — the rest of the page must never wait on icons
+  if (window.lucide) lucide.createIcons();
+  else {
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/lucide@1.98.0/dist/umd/lucide.min.js';
+    s.onload = () => window.lucide && lucide.createIcons();
+    document.head.appendChild(s);
+  }
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // nav scroll + back to top
